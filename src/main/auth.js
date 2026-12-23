@@ -9,6 +9,8 @@ const pca = new PublicClientApplication({
   },
 })
 
+
+//Logs in the user using their organization (It is multi-tenant for now). 
 export async function getToken() {
     const accounts = await pca.getTokenCache().getAllAccounts();
 
