@@ -5,6 +5,17 @@
 import { contextBridge, ipcRenderer } from 'electron';
 
 contextBridge.exposeInMainWorld('api', {
+
+    //auth
     signIn: () => ipcRenderer.invoke('auth:sign-in'),
+
+    //sheet
     getSheetData: () => ipcRenderer.invoke('sheet:get-sheet-data'),
+
+    //links
+    
+    setLink: (role, url) => ipcRenderer.invoke('links:set-link', role, url),
+    loadLinks: () => ipcRenderer.invoke('links:load-links'),
+
+
 });

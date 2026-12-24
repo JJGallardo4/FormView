@@ -7,6 +7,20 @@
   <body>
     <button id="signInButton"> Sign In </button>
     <p id="statusLogin"></p>
+
+    <p>Please Enter Form Excel Sheet Results</p>
+    <form>
+      <label for="clientAggregate">Client Aggregate Form Link</label>
+      <br>
+      <input type="text" id="clientAggregate" placeholder="http://" required/>
+      <button type="submit" id="clientAggregateSubmit">Submit</button>
+      <br>
+      <label for="clientFolder">Client Folder Link</label>
+      <br>
+      <input type="text" id="clientFolder" placeholder="http://" required/>
+      <button type="submit" id="clientFolderSubmit">Submit</button>
+
+    </form>
     <script type="module" src="src/renderer/renderer.js"></script>
   </body>
 </html>

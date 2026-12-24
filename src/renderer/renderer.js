@@ -13,9 +13,10 @@
  */
 
 import './index.css';
+
+//Sign In Values
 const signInButton = document.getElementById('signInButton');
 const statusLogin = document.getElementById('statusLogin');
-
 
 //Sign In Bottom for Microsoft
 signInButton.onclick = async () => {
@@ -34,3 +35,30 @@ signInButton.onclick = async () => {
   }
     
 };
+
+
+//loads links and displays them as placeholders
+async function loadSavedLinks(){
+  const links = await window.api.loadLinks();
+  const defaultPlaceHolder = "http://";
+
+  document.getElementById("clientAggregate").value = links.aggregateLink ?? defaultPlaceHolder
+  document.getElementById("clientFolder").value = links.clientFolderLink ?? defaultPlaceHolder
+}
+
+//Save Buttons For Links
+function wireSave(buttonId, inputId, role){
+  document.getElementById(buttonId).onclick = async () => {
+    try {
+      console.log("renderer role", role)
+      await window.api.setLink(role, document.getElementById(inputId).value);
+      linkStatus.textContent = "Saved.";
+    } catch (err){
+      linkStatus.textContent = err.message;
+    }
+  };
+}
+
+wireSave("clientAggregateSubmit", "clientAggregate", "aggregateLink");
+wireSave("clientFolderSubmit", "clientFolder", "clientFolderLink");
+loadSavedLinks();
