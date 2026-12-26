@@ -23,7 +23,7 @@ export async function getToken() {
         }
     }
     const res = await pca.acquireTokenInteractive({
-        SCOPES,
+        scopes: SCOPES,
         prompt: 'login',
         openBrowser: async (url) => { await shell.openExternal(url); },
         successTemplate: '<h1>Signed in. You can close this tab.<h1>',
