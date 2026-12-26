@@ -1,7 +1,9 @@
+//File Type for Excel sheets for validation 
+const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
-//Returns meta data on the sharepoint excel sheet, returns driveId and itemid. 
+//Returns meta data on the sharepoint/onedrive excel sheet, returns driveId and itemid. 
 //This can be done as long as the share link is used, once you click the three action dots and click share or copy link. 
-export async function resolveSharepointUrl(token, raw) {
+async function ResolveShareUrl(token, raw) {
 
   const toShareId = (url) =>
     'u!' + Buffer.from(url).toString('base64')
@@ -23,39 +25,28 @@ export async function resolveSharepointUrl(token, raw) {
   return {
     driveId: item.parentReference.driveId,
     itemId: item.id,
+    isExcel: !!item.file && item.file.mimeType === XLSX_MIME
     isFolder: !!item.folder,
   };
 }
 
-//Returns meta data of the OneDrive excel sheet, returns driveId and itemId (validation occurs in convertToRequestUrl)
-export function resolveOneDriveUrl(raw){
-    let paramMap = {};
-    //parses raw url into the seperate paramaters there are
-    const urlParams = (raw.split("?")[1]).split("&");
-
-    urlParams.forEach( (data) => {
-        const param = data.split("=");
-
-        paramMap[param[0]] = param[1];
-    });
-    
-    return {
-        driveId: paramMap["driveId"],
-        itemId: paramMap["docId"],
-
-    }
-
+//Gets the driveIds and itemIds of each individual valid excel sheet
+function getSheetsInFolder(driveId, itemId){
+    return []
 }
+
 
 //converts any driveId and itemId into a request url. 
-export function convertToRequestUrl(driveId, itemId){
-    return 0;
+function convertToRequestUrl(driveId, itemId){
+    return ``
 }
+
+
 
 export async function getSheetData(token, shareUrl, sheet){
     
     try{
-        const response = await fetch(shareUrl, {
+        const response = await fetch(ResolveShareUrl(token, shareUrl), {
             method: "GET",
             headers: {
                 "Authorization" : `Bearer ${token}`,
